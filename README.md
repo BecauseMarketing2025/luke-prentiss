@@ -36,3 +36,6 @@ Rebuilds the industry and page embeds from their sources and refreshes `docs/` a
 | Industries (Item, dynamic) | `docs/industries-item.html` |
 | Commercial Leasing, Fleet Strategy, Fleet Reports, About, Contact, Business Transitions, Privacy, Terms, 404 | `docs/page-*.html` |
 | Customer portal / Report builder / Shared report | `docs/portal.html`, `docs/report-builder.html`, `docs/report.html` |
+
+## Data
+The site uses several Wix CMS collections (Industries, Leads, FleetReports, Accounts, AccountActivity, PortalUsers, VehicleLibrary, MileageLog, WarrantyTerms, ReportQuestions). The collections and their data live in Wix and are not in this repo; see `CLAUDE.md` for what uses each. Back them up from the Wix CMS (export to CSV) before big changes.

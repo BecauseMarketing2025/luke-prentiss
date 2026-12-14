@@ -17,6 +17,19 @@ Owner: Brandon Bain (Because Marketing), building for Luke Prentiss.
 - "Begin your report": home modal → `lp-intake` → `backend/reportIntake.web.js` → draft FleetReport + CRM account + Leads row. Never published until Luke reviews it.
 - Fleet data/CRM: `backend/fleetCore.js`, `fleetReports.web.js`, `portal.web.js`.
 
+## CMS collections (the data lives in Wix, not in this repo)
+Code reads/writes these Wix CMS collections. Their schemas and data are NOT in git, so before changing code that writes a new field, the field must exist in the Wix collection (inserts with unknown fields fail), and no collection or field is renamed or removed without checking every file below.
+| Collection | Used for | Touched by |
+|---|---|---|
+| `Industries` | the 16 industry pages (dynamic page; `slug` must match the page URL) | `industries/page-code-industries.js`, `industries/items.json` |
+| `Leads` | form submissions (schedule a call, forecast, report intake); a Wix automation emails Luke | page code, `reportIntake.web.js` |
+| `FleetReports` | reports (draft until Luke publishes; share token + PIN) | `fleetReports.web.js`, `portal.web.js`, `reportIntake.web.js` |
+| `Accounts` | CRM accounts (company, stage, contact) | `fleetReports.web.js`, `reportIntake.web.js` |
+| `AccountActivity` | CRM activity feed per account | `fleetCore.js` (`logActivity`) |
+| `PortalUsers` | customer portal logins | `portal.web.js` |
+| `VehicleLibrary`, `MileageLog`, `WarrantyTerms`, `ReportQuestions` | report-builder reference data | `fleetReports.web.js` |
+Rules: backend methods that change data stay permissioned (admin/Anyone only where intended, see each `webMethod`); public methods validate and cap input; never return report IDs, tokens or PINs to the public. Run the query/insert paths you touch against a Preview before publishing.
+
 ## Open items
 - Legal pages are drafts with `[Texas Pro Fleet LLC]` placeholders; need attorney review and real entity name/address.
 - Partner strip ("Businesses We Trust") has placeholders; needs real partner names, logos, links.
