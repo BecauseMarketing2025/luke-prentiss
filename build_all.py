@@ -46,4 +46,12 @@ for f in sorted(os.listdir(os.path.join(ROOT, 'pagecode'))):
     cp('pagecode/' + f, 'wix-code/pages/' + f)
 cp('pages/page-code-site.js', 'wix-code/pages/page-code-site.js')
 cp('industries/page-code-industries.js', 'wix-code/pages/page-code-industries.js')   # source lives next to the industries builder
+# hosted copies are for the Wix iframes only: keep search engines from indexing them as duplicates of the real pages
+for f in os.listdir(os.path.join(ROOT, 'docs')):
+    if f.endswith('.html'):
+        fp = os.path.join(ROOT, 'docs', f); h = open(fp).read()
+        if 'name="robots"' not in h:
+            h = h.replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">', 1)
+            open(fp, 'w').write(h)
+open(os.path.join(ROOT, 'docs', 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
 print('built docs/ and wix-code/')
