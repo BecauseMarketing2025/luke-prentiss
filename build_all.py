@@ -29,6 +29,8 @@ def cp(src, dst):
 
 shutil.rmtree(os.path.join(ROOT, 'docs'), ignore_errors=True)
 shutil.rmtree(os.path.join(ROOT, 'wix-code'), ignore_errors=True)
+os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
+open(os.path.join(ROOT, 'docs', '.nojekyll'), 'w').close()   # serve files as-is (skip Jekyll)
 cp('homepage-embed.html', 'docs/home.html')
 cp('industries/industries-embed.html', 'docs/industries-list.html')
 cp('industries/pages/01-industry-roofing-construction.html', 'docs/industries-item.html')   # one embed serves every industry
