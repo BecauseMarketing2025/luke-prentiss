@@ -56,11 +56,15 @@ for f in sorted(os.listdir(os.path.join(ROOT, 'docs'))):
     if ('data-form=' in h or 'id="ix-form"' in h) and '</body>' in h:
         k = h.rfind('</body>'); open(fp, 'w', encoding='utf-8').write(h[:k] + '<script>' + _hc + '</script>\n' + h[k:])
 # hosted copies are for the Wix iframes only: keep search engines from indexing them as duplicates of the real pages
+# public pages: Google may read them as part of the texasprofleet.com page that frames them (indexifembedded). Everything else stays fully hidden.
+PUBLIC = {'home.html', 'industries-list.html', 'industries-item.html', 'page-commercial-leasing.html', 'page-fleet-strategy.html', 'page-fleet-reports.html', 'page-about.html',
+          'page-contact.html', 'page-business-transitions.html', 'page-privacy-policy.html', 'page-terms.html', 'page-404.html'}
 for f in os.listdir(os.path.join(ROOT, 'docs')):
     if f.endswith('.html'):
         fp = os.path.join(ROOT, 'docs', f); h = open(fp).read()
         if 'name="robots"' not in h:
-            h = h.replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">', 1)
+            robots = 'noindex,indexifembedded' if f in PUBLIC else 'noindex,nofollow'
+            h = h.replace('<head>', f'<head>\n<meta name="robots" content="{robots}">', 1)
             open(fp, 'w').write(h)
 open(os.path.join(ROOT, 'docs', 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
 print('built docs/ and wix-code/')
