@@ -233,7 +233,7 @@ def footer():
       <div><p class="ftr__t">Company</p><ul><li><a href="/" data-nav>Home</a></li><li><a href="/about" data-nav>About us</a></li><li><a href="/contact" data-nav>Contact</a></li><li><a href="/industries" data-nav>Industries</a></li><li><a href="/my-fleet" data-nav>Customer log in</a></li></ul></div>
       <div><p class="ftr__t">Industries</p><ul class="ftr__ind">{ind}</ul></div>
     </div>
-    <div class="ftr__b"><span>&copy; <span id="yr">2026</span> Texas Pro Fleet &middot; TexasProFleet.com</span><span><a href="/privacy-policy" data-nav>Privacy</a> &nbsp;&middot;&nbsp; <a href="/terms" data-nav>Terms</a></span></div>
+    <div class="ftr__b"><span>&copy; <span id="yr">2026</span> Texas Pro Fleet &middot; TexasProFleet.com</span><span><a href="https://www.becausemarketing.net/" target="_blank" rel="noopener">Proudly built by Because Marketing</a></span><span><a href="/privacy-policy" data-nav>Privacy</a> &nbsp;&middot;&nbsp; <a href="/terms" data-nav>Terms</a></span></div>
   </div>
 </footer>'''
 
